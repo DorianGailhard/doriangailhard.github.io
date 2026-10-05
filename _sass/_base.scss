@@ -91,6 +91,24 @@ table {
   }
 }
 
+.routing-results table {
+  width: 100%;
+  margin-bottom: 1rem;
+  color: inherit;
+
+  td,
+  th {
+    padding: 0.3rem;
+    vertical-align: top;
+    border-top: 1px solid var(--global-divider-color);
+  }
+
+  thead th {
+    vertical-align: bottom;
+    border-bottom: 2px solid var(--global-divider-color);
+  }
+}
+
 a,
 table.table a {
   color: var(--global-theme-color);
