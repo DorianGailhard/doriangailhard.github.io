@@ -51,7 +51,18 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/service/";
           },
-        },{id: "post-fahnes-feature-aware-hyper-graph-generation-via-next-scale-prediction",
+        },{id: "post-validity-preserving-hierarchical-rl-for-joint-routing-and-switch-placement-in-eda",
+        
+          title: "Validity-Preserving Hierarchical RL for Joint Routing and Switch Placement in EDA",
+        
+        description: "Under review.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/VALIDITY_PRESERVING_ROUTING/";
+          
+        },
+      },{id: "post-fahnes-feature-aware-hyper-graph-generation-via-next-scale-prediction",
         
           title: "FAHNES: Feature-aware (Hyper)graph Generation via Next-Scale Prediction",
         
