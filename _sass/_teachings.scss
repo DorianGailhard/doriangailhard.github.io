@@ -2,6 +2,64 @@
  * Teachings/Courses styles
  *****************************/
 
+.academic-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+
+  > li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.45rem 1rem;
+    padding-block: 0.65rem;
+
+    + li {
+      border-top: 1px solid var(--global-divider-color);
+    }
+
+    > :first-child {
+      max-width: 100%;
+      min-width: 0;
+    }
+  }
+
+  h3 {
+    margin: 0;
+    font-size: 1.08rem;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+
+    a {
+      color: inherit;
+    }
+  }
+
+  p {
+    margin: 0.18rem 0 0;
+    color: var(--global-text-color-light);
+  }
+
+  .academic-resource {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+    padding-block: 0.15rem;
+    color: var(--global-text-color-light);
+    font-size: 0.9rem;
+    font-weight: 600;
+
+    i {
+      color: inherit;
+    }
+
+    &:hover,
+    &:focus-visible {
+      color: var(--global-theme-color);
+    }
+  }
+}
+
 .courses {
   margin-top: 30px;
 }

@@ -215,21 +215,6 @@ p.location {
   }
 }
 
-@supports (grid-template-columns: subgrid) {
-  @media (min-width: 576px) {
-    .cv-timeline {
-      display: grid;
-      grid-template-columns: fit-content(36%) minmax(0, 1fr);
-      column-gap: clamp(0.85rem, 3vw, 2rem);
-    }
-
-    .cv-timeline-entry {
-      grid-column: 1 / -1;
-      grid-template-columns: subgrid;
-    }
-  }
-}
-
 .cv-nowrap {
   white-space: nowrap;
 }

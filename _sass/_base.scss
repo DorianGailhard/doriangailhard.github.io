@@ -1074,10 +1074,10 @@ ul.task-list input[type="checkbox"] {
   }
 }
 
-.blog-post #markdown-content > p,
-.blog-post #markdown-content > ul,
-.blog-post #markdown-content > ol {
-  max-width: 84ch;
+// Keep Bootstrap figure groups flush with the article's text edges.
+.blog-post #markdown-content > .container {
+  max-width: none;
+  padding-inline: 0;
 }
 
 .post-list {
