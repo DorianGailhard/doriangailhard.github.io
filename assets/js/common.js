@@ -46,18 +46,6 @@ $(document).ready(function () {
     var navSelector = "#toc-sidebar";
     var $myNav = $(navSelector);
     Toc.init($myNav);
-    const sidebar = $myNav[0].closest("details");
-    if (sidebar) {
-      const desktop = window.matchMedia("(min-width: 768px)");
-      const updateSidebar = () => { sidebar.open = desktop.matches; };
-      updateSidebar();
-      desktop.addEventListener("change", updateSidebar);
-      $myNav[0].addEventListener("click", (event) => {
-        if (!desktop.matches && event.target.closest("a")) {
-          sidebar.open = false;
-        }
-      });
-    }
     $("body").scrollspy({
       target: navSelector,
       offset: 100,

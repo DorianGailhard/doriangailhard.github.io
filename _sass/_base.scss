@@ -38,6 +38,13 @@ body {
   text-align: left;
 }
 
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
 h1,
 h2,
 h3,
@@ -284,7 +291,6 @@ ul.task-list input[type="checkbox"] {
   .more-info {
     margin-bottom: 5px;
     margin-top: 5px;
-    font-family: monospace;
 
     p {
       display: inline-block;
@@ -315,7 +321,9 @@ ul.task-list input[type="checkbox"] {
 
 .post-description {
   margin-bottom: 2rem;
-  font-size: 0.875rem;
+  color: var(--global-text-color-light);
+  font-size: 1.05rem;
+  line-height: 1.45;
 
   a {
     color: inherit;
@@ -352,6 +360,11 @@ ul.task-list input[type="checkbox"] {
 
 .latest-posts {
   text-align: left;
+}
+
+.latest-posts-scroll {
+  max-height: min(24rem, 55dvh);
+  overflow: auto;
 }
 
 .home-page .news:not(.latest-posts) th {
@@ -448,7 +461,7 @@ ul.task-list input[type="checkbox"] {
 }
 
 .navbar.navbar-light {
-  @media (min-width: 768px) {
+  @media (min-width: 992px) {
     .navbar-nav {
       column-gap: clamp(0.35rem, 0.9vw, 1rem);
     }
@@ -626,15 +639,19 @@ ul.task-list input[type="checkbox"] {
 }
 
 // Footer
-footer.fixed-bottom {
+.site-footer {
+  flex: none;
+  margin-top: auto;
+  text-align: center;
   background-color: var(--global-footer-bg-color);
+  color: var(--global-footer-text-color);
+  font-family: var(--site-font);
   font-size: 0.75rem;
+  line-height: 1.4;
 
   .container {
-    color: var(--global-footer-text-color);
-    padding-top: 9px;
-    padding-bottom: 8px;
-    text-align: center;
+    color: inherit;
+    padding-block: 0.55rem;
   }
 
   a {
@@ -647,14 +664,16 @@ footer.fixed-bottom {
   }
 }
 
-footer.sticky-bottom {
-  border-top: 1px solid var(--global-divider-color);
-  padding-top: 40px;
-  padding-bottom: 40px;
-  font-size: 0.9rem;
+.site-footer-fixed {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 1030;
+}
 
-  .container {
-    text-align: center;
+// Keep the full reading area available on short or narrow viewports.
+@media (max-width: 575.98px), (max-height: 500px) {
+  .site-footer-fixed {
+    position: static;
   }
 }
 
@@ -775,7 +794,14 @@ footer.sticky-bottom {
   margin-bottom: 0.8rem;
 }
 
-.post-list .post-title,
+.post-list .post-title {
+  font-size: clamp(1.3rem, 2.1vw, 1.65rem);
+}
+
+.post-list-description {
+  color: var(--global-text-color-light);
+}
+
 .blog-post .post-title {
   font-size: clamp(1.55rem, 2.6vw, 1.95rem);
 }
@@ -894,6 +920,7 @@ footer.sticky-bottom {
 }
 
 .home-page article > h2 a {
+  color: inherit;
   font-weight: inherit;
 }
 
@@ -902,23 +929,22 @@ footer.sticky-bottom {
   margin-bottom: 0.75rem;
 }
 
-.home-mobile-portrait {
+.home-mobile-profile {
   display: none;
 }
 
 @media (max-width: 575.98px) {
   .home-hero {
-    .home-intro {
-      margin-top: 1.15rem;
-    }
+    .post-header {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
 
-    .post-title {
-      margin-bottom: 0;
-      text-wrap: balance;
-    }
-
-    .research-availability {
-      font-size: 0.8rem;
+      .research-availability {
+        display: none;
+      }
     }
   }
 
@@ -926,22 +952,33 @@ footer.sticky-bottom {
     display: none;
   }
 
-  .home-mobile-portrait {
-    display: block;
+  .home-mobile-profile {
+    display: grid;
+    gap: 0.55rem;
     float: right;
     width: clamp(6.5rem, 30vw, 10rem);
-    margin: 0.15rem 0 0.45rem 0.8rem;
+    margin: 0.25rem 0 0.85rem clamp(0.9rem, 4vw, 1.35rem);
 
     img {
       display: block;
       width: 100%;
       height: auto;
+      border: 1px solid var(--global-divider-color);
       border-radius: 0.45rem;
+    }
+
+    .research-availability {
+      margin: 0;
+      padding: 0.36rem 0.42rem;
+      gap: 0.28em;
+      font-size: 0.75rem;
+      text-align: center;
+      text-wrap: balance;
     }
   }
 }
 
-@media (max-width: 767.98px) {
+@media (max-width: 991.98px) {
   .navbar.navbar-light {
     .navbar-brand {
       max-width: calc(100% - 3.25rem);
@@ -962,7 +999,9 @@ footer.sticky-bottom {
       display: none;
     }
   }
+}
 
+@media (max-width: 767.98px) {
   .home-actions .site-button,
   .home-socials a,
   .cv-page-header .site-button {
@@ -1528,59 +1567,26 @@ html.transition *:after {
   }
 }
 
-progress {
-  /* Positioning */
-  position: fixed;
-  left: 0;
-  top: 56px;
-  z-index: 10;
-
-  /* Dimensions */
+#progress {
+  position: absolute;
+  inset: 100% 0 auto;
   width: 100%;
-  height: 1px;
-
-  /* Reset the appearance */
-  -webkit-appearance: none;
-  -moz-appearance: none;
+  height: 2px;
   appearance: none;
-
-  /* Get rid of the default border in Firefox/Opera. */
   border: none;
-
-  /* Progress bar container for Firefox/IE10  */
-  background-color: transparent;
-
-  /* Progress bar value for IE10  */
-  color: var(--global-theme-color);
-}
-
-progress::-webkit-progress-bar {
   background-color: transparent;
 }
 
-progress::-webkit-progress-value {
-  background-color: var(--global-theme-color);
-}
-
-progress::-moz-progress-bar {
-  background-color: var(--global-theme-color);
-}
-
-.progress-container {
-  width: 100%;
+#progress::-webkit-progress-bar {
   background-color: transparent;
-  position: fixed;
-  top: 56px;
-  left: 0;
-  height: 5px;
-  display: block;
 }
 
-.progress-bar {
+#progress::-webkit-progress-value {
   background-color: var(--global-theme-color);
-  width: 0%;
-  display: block;
-  height: inherit;
+}
+
+#progress::-moz-progress-bar {
+  background-color: var(--global-theme-color);
 }
 
 /* Copy button */
@@ -1658,8 +1664,6 @@ progress::-moz-progress-bar {
 
 /* Table of Contents */
 #toc-sidebar {
-  z-index: 0;
-  top: 6rem;
   text-align: left;
 
   .nav {
@@ -1736,10 +1740,6 @@ progress::-moz-progress-bar {
 .medium-zoom-overlay,
 .medium-zoom-image--opened {
   z-index: 3000 !important;
-}
-
-#toc-sidebar {
-  z-index: 0;
 }
 
 .echarts {

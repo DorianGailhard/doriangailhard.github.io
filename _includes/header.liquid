@@ -1,9 +1,9 @@
-<header>
+<header class="site-header{% if site.navbar_fixed %} site-header-sticky{% endif %}">
   <!-- Nav Bar -->
-  <nav id="navbar" class="navbar navbar-light navbar-expand-md {% if site.navbar_fixed %}fixed-top{% else %}sticky-top{% endif %}" role="navigation">
+  <nav id="navbar" class="navbar navbar-light navbar-expand-lg" aria-label="Main navigation">
     <div class="container">
       {% if page.permalink != '/' or site.enable_navbar_social == false %}
-        <a class="navbar-brand title{% if page.permalink == '/' %} d-md-none{% endif %}" href="{{ site.baseurl }}/">
+        <a class="navbar-brand title{% if page.permalink == '/' %} d-lg-none{% endif %}" href="{{ site.baseurl }}/">
           {% if site.title == 'blank' %}
             {{ site.first_name }}{% if site.middle_name != blank %} {{ site.middle_name }}{% endif %} {{ site.last_name }}
           {% else %}
@@ -131,10 +131,6 @@
   </nav>
   {% if site.enable_progressbar %}
     <!-- Scrolling Progress Bar -->
-    <progress id="progress" value="0">
-      <div class="progress-container">
-        <span class="progress-bar"></span>
-      </div>
-    </progress>
+    <progress id="progress" value="0" max="1" aria-hidden="true"></progress>
   {% endif %}
 </header>

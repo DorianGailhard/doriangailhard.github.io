@@ -78,8 +78,8 @@
   #back-to-top {
     color: var(--global-back-to-top-text-color);
     background: var(--global-back-to-top-bg-color);
-    bottom: $back-to-top-bottom;
-    right: $back-to-top-right;
+    bottom: calc(var(--site-footer-visible-height, 0px) + 1rem + env(safe-area-inset-bottom, 0px));
+    right: clamp(0.75rem, 2vw, 1.5rem);
     height: $back-to-top-height;
     width: $back-to-top-width;
     z-index: $back-to-top-z-index;
@@ -95,9 +95,9 @@ html[data-theme="dark"] {
   --global-theme-color: #{$azure-color};
   --global-hover-color: #{$azure-color};
   --global-hover-text-color: #{$white-color};
-  --global-footer-bg-color: #{$grey-color-light};
-  --global-footer-text-color: #{$grey-color-dark};
-  --global-footer-link-color: #{$black-color};
+  --global-footer-bg-color: #{$grey-color-dark};
+  --global-footer-text-color: #{$grey-color-light};
+  --global-footer-link-color: #{$white-color};
   --global-distill-app-color: #{$grey-color-light};
   --global-divider-color: #424246;
   --global-card-bg-color: #{$grey-900};

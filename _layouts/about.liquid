@@ -3,12 +3,15 @@ layout: default
 ---
 <div class="post home-page">
   <div class="home-hero">
-  <header class="post-header">
+  {% capture research_link %}
     {% if site.email %}
       <a class="site-button research-availability" href="mailto:{{ site.email | encode_email }}">
         Open to research scientist positions <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
       </a>
     {% endif %}
+  {% endcapture %}
+  <header class="post-header">
+    {{ research_link }}
     <h1 class="post-title">
       {% if site.title == 'blank' %}
         {{ site.first_name }} {% if site.middle_name != blank %}{{ site.middle_name }} {% endif %}{{ site.last_name }}
@@ -45,10 +48,15 @@ layout: default
 
     <div class="home-intro clearfix">
       {% if page.profile.image_mobile %}
-        <picture class="home-mobile-portrait">
-          <source media="(max-width: 575px)" srcset="{{ page.profile.image_mobile | prepend: 'assets/img/' | relative_url }}">
-          <img class="z-depth-1" alt="Portrait of {{ site.first_name }} {{ site.last_name }}" width="164" height="164">
-        </picture>
+        <aside class="home-mobile-profile">
+          <picture>
+            <source media="(max-width: 575px)" srcset="{{ page.profile.image_mobile | prepend: 'assets/img/' | relative_url }}">
+            <img class="z-depth-1" alt="Portrait of {{ site.first_name }} {{ site.last_name }}" width="164" height="164">
+          </picture>
+          {{ research_link }}
+        </aside>
+      {% else %}
+        <div class="home-mobile-profile">{{ research_link }}</div>
       {% endif %}
       {{ content }}
       <div class="home-actions">
@@ -78,7 +86,7 @@ layout: default
     <!-- News -->
     {% if page.news and site.announcements.enabled %}
       <h2>
-        <a href="{{ '/news/' | relative_url }}" style="color: inherit">News</a>
+        <a href="{{ '/news/' | relative_url }}">News</a>
       </h2>
       {% include news.liquid preview=2 %}
     {% endif %}
@@ -88,7 +96,7 @@ layout: default
     <!-- Latest posts -->
     {% if site.latest_posts.enabled %}
       <h2>
-        <a href="{{ '/blog/' | relative_url }}" style="color: inherit">Latest posts</a>
+        <a href="{{ '/blog/' | relative_url }}">Latest posts</a>
       </h2>
       {% include latest_posts.liquid %}
     {% endif %}
@@ -98,7 +106,7 @@ layout: default
     <!-- Selected papers -->
     {% if page.selected_papers %}
       <h2>
-        <a href="{{ '/publications/' | relative_url }}" style="color: inherit">Publications</a>
+        <a href="{{ '/publications/' | relative_url }}">Publications</a>
       </h2>
       {% include selected_papers.liquid %}
     {% endif %}

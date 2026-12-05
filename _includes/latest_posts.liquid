@@ -1,12 +1,7 @@
 <div class="news latest-posts">
   {% if site.latest_posts != blank %}
     {% assign latest_posts_size = site.posts | size %}
-    <div
-      class="table-responsive"
-      {% if site.latest_posts.scrollable and latest_posts_size > 3 %}
-        style="max-height: 60vw"
-      {% endif %}
-    >
+    <div class="table-responsive{% if site.latest_posts.scrollable and latest_posts_size > 3 %} latest-posts-scroll{% endif %}">
       <table class="table table-sm table-borderless">
         {% assign latest_posts = site.posts %}
         {% if site.latest_posts.limit %}
@@ -19,7 +14,7 @@
             <th scope="row">
               <strong><time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: '%b %d, %Y' }}</time>.</strong>
             </th>
-            <td style="font-weight: normal;">
+            <td>
               {% if item.redirect == blank %}
                 <a class="news-title" href="{{ item.url | relative_url }}">{{ item.title }}</a>
               {% elsif item.redirect contains '://' %}

@@ -203,8 +203,15 @@ p.location {
 }
 
 @media (max-width: 575.98px) {
-  .cv-timeline .cv-timeline-entry {
-    grid-template-columns: minmax(0, 30%) minmax(0, 1fr);
+  .cv-timeline-entry {
+    --timeline-dot-center: 1.35rem;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0.25rem;
+  }
+
+  .cv-timeline-date {
+    font-size: 0.825rem;
+    line-height: 1.2rem;
   }
 }
 
@@ -346,8 +353,6 @@ td.list-group-link {
 
 a.anchor {
   display: block;
-  position: relative;
-  top: -50px;
   visibility: hidden;
 }
 
