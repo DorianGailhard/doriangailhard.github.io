@@ -37,16 +37,9 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/cv/";
           },
-        },{id: "nav-teaching",
-          title: "Teaching",
-          description: "Material for courses.",
-          section: "Navigation",
-          handler: () => {
-            window.location.href = "/teaching/";
-          },
         },{id: "nav-service",
           title: "Service",
-          description: "Academic service",
+          description: "Teaching, seminar slides, peer review, and workshop activities.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/service/";
