@@ -131,7 +131,7 @@ p.location {
   &::after {
     content: "";
     position: absolute;
-    left: calc(0px - var(--timeline-inset) + var(--timeline-dot) / 2);
+    left: calc(var(--timeline-dot) / 2 - var(--timeline-inset));
     transform: translateX(-50%);
   }
 
