@@ -30,7 +30,7 @@ The task we are interested in is the following:
 
 The following figures show all our problem instances and their corresponding solutions found by our algorithm. Our algorithm needs to place switches (the yellow circles) and select a path for each communicating initiator–target pair. These paths are shown below each floorplan.
 
-<swiper-container class="routing-solutions" auto-height="true" aria-label="MCTS solutions on the 24 pretraining and four fine-tuning floorplans" keyboard="true" navigation="true" pagination="true" pagination-clickable="true" pagination-dynamic-bullets="true" rewind="true">
+<swiper-container class="routing-solutions" auto-height="true" aria-label="MCTS solutions on the 24 pretraining and four fine-tuning floorplans" keyboard="true" navigation="true" rewind="true">
   {% for index in (1..24) %}
     {% assign padded_index = index | prepend: '0' | slice: -2, 2 %}
     {% capture image_path %}assets/img/validity_preserving_routing/pretraining_mcts_{{ padded_index }}.png{% endcapture %}

@@ -1,20 +1,26 @@
 ---
 layout: default
 ---
-<div class="post">
+<div class="post home-page">
+  <div class="home-hero">
   <header class="post-header">
+    {% if site.email %}
+      <a class="site-button research-availability" href="mailto:{{ site.email | encode_email }}">
+        Open to research scientist positions <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+      </a>
+    {% endif %}
     <h1 class="post-title">
       {% if site.title == 'blank' %}
-        <span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }}
-        {{ site.last_name }}
+        {{ site.first_name }} {% if site.middle_name != blank %}{{ site.middle_name }} {% endif %}{{ site.last_name }}
       {% else %}
         {{ site.title }}
       {% endif %}
     </h1>
-    <p class="desc">{{ page.subtitle }}</p>
+    {% if page.subtitle and page.subtitle != '' %}
+      <p class="desc">{{ page.subtitle }}</p>
+    {% endif %}
   </header>
 
-  <article>
     {% if page.profile %}
       <div class="profile float-{% if page.profile.align == 'left' %}left{% else %}right{% endif %}">
         {% if page.profile.image %}
@@ -25,8 +31,7 @@ layout: default
             {% assign profile_image_class = 'img-fluid z-depth-1
       rounded' %}
           {% endif %}
-          {% capture sizes %}(min-width: {{site.max_width}}) {{ site.max_width | minus: 30 | times: 0.3}}px, (min-width: 576px)
-      30vw, 95vw"{% endcapture %}
+          {% capture sizes %}(min-width: {{site.max_width}}) {{ site.max_width | minus: 30 | times: 0.3 }}px, 30vw{% endcapture %}
           {%
             include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes=sizes alt=page.profile.image
             cache_bust=true
@@ -38,7 +43,35 @@ layout: default
       </div>
     {% endif %}
 
-    <div class="clearfix">{{ content }}</div>
+    <div class="home-intro clearfix">
+      {% if page.profile.image_mobile %}
+        <picture class="home-mobile-portrait">
+          <source media="(max-width: 575px)" srcset="{{ page.profile.image_mobile | prepend: 'assets/img/' | relative_url }}">
+          <img class="z-depth-1" alt="Portrait of {{ site.first_name }} {{ site.last_name }}" width="164" height="164">
+        </picture>
+      {% endif %}
+      {{ content }}
+      <div class="home-actions">
+        {% assign cv_page = site.pages | where: 'layout', 'cv' | first %}
+        {% if cv_page.cv_pdf %}
+          {% include cv_download.liquid pdf=cv_page.cv_pdf %}
+        {% endif %}
+        {% if site.email %}
+          <a class="site-button" href="mailto:{{ site.email | encode_email }}">
+            <i class="fa-regular fa-envelope" aria-hidden="true"></i> Get in touch
+          </a>
+        {% endif %}
+      </div>
+      {% if page.social %}
+        <div class="home-socials" aria-label="Contact and profile links">{% include social.liquid %}</div>
+        {% if site.contact_note and site.contact_note != blank %}
+          <p class="home-contact-note">{{ site.contact_note }}</p>
+        {% endif %}
+      {% endif %}
+    </div>
+  </div>
+
+  <article>
     
     <hr>
 
@@ -47,7 +80,7 @@ layout: default
       <h2>
         <a href="{{ '/news/' | relative_url }}" style="color: inherit">News</a>
       </h2>
-      {% include news.liquid limit=true %}
+      {% include news.liquid preview=2 %}
     {% endif %}
 
     <hr>
@@ -68,15 +101,6 @@ layout: default
         <a href="{{ '/publications/' | relative_url }}" style="color: inherit">Publications</a>
       </h2>
       {% include selected_papers.liquid %}
-    {% endif %}
-
-    <!-- Social -->
-    {% if page.social %}
-      <div class="social">
-        <div class="contact-icons">{% include social.liquid %}</div>
-
-        <div class="contact-note">{{ site.contact_note }}</div>
-      </div>
     {% endif %}
 
     {% if site.newsletter.enabled and site.footer_fixed %}

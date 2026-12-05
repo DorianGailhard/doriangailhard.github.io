@@ -6,10 +6,12 @@
 
 :root {
   color-scheme: light;
-  --global-bg-color: #{$white-color};
+  --site-font: "Source Sans 3", system-ui, sans-serif;
+  --site-heading-font: "Literata", Georgia, serif;
+  --global-bg-color: #fbfaf7;
   --global-code-bg-color: #{$code-bg-color-light};
-  --global-text-color: #{$black-color};
-  --global-text-color-light: #{$grey-color};
+  --global-text-color: #272521;
+  --global-text-color-light: #655e55;
   --global-theme-color: #{$vivid-orange-color};
   --global-hover-color: #{$vivid-orange-color};
   --global-hover-text-color: #{$white-color};
@@ -17,8 +19,11 @@
   --global-footer-text-color: #{$grey-color-light};
   --global-footer-link-color: #{$white-color};
   --global-distill-app-color: #{$grey-color};
-  --global-divider-color: rgba(0, 0, 0, 0.1);
+  --global-divider-color: #ded8ce;
   --global-card-bg-color: #{$white-color};
+  --cv-download-bg: #222;
+  --cv-download-hover-bg: #414141;
+  --cv-download-text: #fff;
   --global-highlight-color: #{$red-color-dark};
   --global-back-to-top-bg-color: rgba(
     #{color.channel($black-color, "red", $space: rgb)},
@@ -83,10 +88,10 @@
 
 html[data-theme="dark"] {
   color-scheme: dark;
-  --global-bg-color: #{$grey-color-dark};
+  --global-bg-color: #201f1d;
   --global-code-bg-color: #{$code-bg-color-dark};
   --global-text-color: #{$grey-color-light};
-  --global-text-color-light: #{$grey-color};
+  --global-text-color-light: #b6aea4;
   --global-theme-color: #{$azure-color};
   --global-hover-color: #{$azure-color};
   --global-hover-text-color: #{$white-color};
@@ -96,6 +101,9 @@ html[data-theme="dark"] {
   --global-distill-app-color: #{$grey-color-light};
   --global-divider-color: #424246;
   --global-card-bg-color: #{$grey-900};
+  --cv-download-bg: #fff;
+  --cv-download-hover-bg: #e4e0db;
+  --cv-download-text: #222;
   --global-back-to-top-bg-color: rgba(
     #{color.channel($white-color, "red", $space: rgb)},
     #{color.channel($white-color, "green", $space: rgb)},

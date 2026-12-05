@@ -1,56 +1,6 @@
-<ul class="card-text font-weight-light list-group list-group-flush">
-  {% assign education = data[1] | sort: 'startDate' | reverse %}
+{% assign education = data[1] | sort: 'startDate' | reverse %}
+<ul class="cv-timeline">
   {% for content in education %}
-    <li class="list-group-item">
-      <div class="row">
-        <div class="col-xs-2 cl-sm-2 col-md-2 text-center date-column">
-          {% if content.startDate and content.startDate != '' %}
-            {% assign startDate = content.startDate | split: '-' | slice: 0, 2 | join: '.' %}
-            {% assign endDate = content.endDate | split: '-' | slice: 0, 2 | join: '.' | default: 'Present' %}
-            {% assign date = startDate | append: ' - ' %}
-            {% assign date = date | append: endDate %}
-          {% else %}
-            {% assign date = null %}
-          {% endif %}
-          <div class="cv-date-block">
-            {% if date %}
-              <span class="badge font-weight-bold danger-color-dark text-uppercase align-middle" style="min-width: 75px"> {{ date }} </span>
-            {% endif %}
-            {% if content.location %}
-              <p class="location">
-                <span class="location-content">
-                  <i class="fa-solid fa-location-dot iconlocation"></i><span class="location-text">{{ content.location }}</span>
-                </span>
-              </p>
-            {% endif %}
-          </div>
-        </div>
-        <div class="col-xs-10 cl-sm-10 col-md-10 mt-2 mt-md-0">
-          <h6 class="title font-weight-bold ml-1 ml-md-4">
-            <a href="{{ content.workurl }}">
-              {{- content.studyType -}}
-            </a>
-          </h6>
-          <h6 class="ml-1 ml-md-4" style="font-size: 0.95rem">
-          	{% if content.url %}
-		    <a href="{{ content.url }}" 
-		       target="_blank" 
-		       rel="noopener"
-		       style="color: var(--global-text-color);">
-		       {{ content.institution }}
-		    </a>
-		  {% endif %}
-	  </h6>
-          <h6 class="ml-1 ml-md-4" style="font-size: 0.95rem">{{ content.summary }}</h6>
-          <ul class="items">
-            {% for item in content.courses %}
-              <li>
-                <span class="item">{{ item }}</span>
-              </li>
-            {% endfor %}
-          </ul>
-        </div>
-      </div>
-    </li>
+    {% include resume/timeline_entry.liquid entry=content title=content.studyType organization=content.institution details=content.courses %}
   {% endfor %}
 </ul>

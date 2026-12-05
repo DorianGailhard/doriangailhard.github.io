@@ -7,6 +7,7 @@ subtitle:
 profile:
   align: right
   image: prof_pic.jpg
+  image_mobile: prof_pic_mobile.jpg
   image_circular: false # crops the image to make it circular
 
 news: true # includes a list of news items

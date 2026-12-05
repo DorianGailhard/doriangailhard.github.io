@@ -24,22 +24,18 @@
     <div class="container mt-5" role="main">
       {% if page.toc and page.toc.sidebar %}
         {% if page.toc.sidebar == 'right' %}
-          <div class="row">
+          <div class="page-with-sidebar sidebar-right">
             <!-- main content area -->
-            <div class="col-sm-9">{{ content }}</div>
+            <div class="page-content">{{ content }}</div>
             <!-- sidebar, which will move to the top on a small screen -->
-            <div class="col-sm-3">
-              <nav id="toc-sidebar" class="sticky-top"></nav>
-            </div>
+            {% include page_sidebar.liquid %}
           </div>
         {% else %}
-          <div class="row">
+          <div class="page-with-sidebar">
             <!-- sidebar, which will move to the top on a small screen -->
-            <div class="col-sm-3">
-              <nav id="toc-sidebar" class="sticky-top"></nav>
-            </div>
+            {% include page_sidebar.liquid %}
             <!-- main content area -->
-            <div class="col-sm-9">{{ content }}</div>
+            <div class="page-content">{{ content }}</div>
           </div>
         {% endif %}
       {% else %}

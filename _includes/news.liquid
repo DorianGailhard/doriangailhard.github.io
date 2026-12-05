@@ -1,39 +1,31 @@
 <div class="news">
   {% if site.news != blank %}
-    {% assign news_size = site.news | size %}
-    <div
-      class="table-responsive"
-      {% if include.limit and page.announcements.scrollable and news_size > 3 %}
-        style="max-height: 60vw"
-      {% endif %}
-    >
-      <table class="table table-sm table-borderless">
+    <div class="table-responsive">
+      <table class="table table-sm table-borderless"{% if include.preview %} id="home-news-table"{% endif %}>
         {% assign news = site.news | reverse %}
-        {% if include.limit and page.announcements.limit %}
-          {% assign news_limit = page.announcements.limit %}
-        {% else %}
-          {% assign news_limit = news_size %}
-        {% endif %}
-        {% for item in news limit: news_limit %}
-          <tr>
-            <th scope="row" style="width: 20%">
-              <strong class="news-date">
-                <span>{{ item.date | date: '%b' }}</span>
-                <span>{{ item.date | date: '%d' }},</span>
-                <span>{{ item.date | date: '%Y' }}.</span>
-              </strong>
+        {% for item in news %}
+          <tr{% if include.preview and forloop.index > include.preview %} data-extra-news{% endif %}>
+            <th scope="row">
+              <div class="news-cell"><div><strong><time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: '%b %d, %Y' }}</time>.</strong></div></div>
             </th>
             <td>
-              {% if item.inline %}
-                {{ item.content | remove: '<p>' | remove: '</p>' | emojify }}
-              {% else %}
-                <a class="news-title" href="{{ item.url | relative_url }}">{{ item.title }}</a>
-              {% endif %}
+              <div class="news-cell"><div>
+                {% if item.inline %}
+                  {{ item.content | remove: '<p>' | remove: '</p>' | emojify }}
+                {% else %}
+                  <a class="news-title" href="{{ item.url | relative_url }}">{{ item.title }}</a>
+                {% endif %}
+              </div></div>
             </td>
           </tr>
         {% endfor %}
       </table>
     </div>
+    {% if include.preview and site.news.size > include.preview %}
+      <button type="button" class="news-toggle" data-news-toggle aria-controls="home-news-table" aria-expanded="false" hidden>
+        <span>Show all news</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+      </button>
+    {% endif %}
   {% else %}
     <p>No news so far...</p>
   {% endif %}

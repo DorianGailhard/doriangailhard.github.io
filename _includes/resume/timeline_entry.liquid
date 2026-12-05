@@ -1,0 +1,44 @@
+{% assign entry = include.entry %}
+<li class="cv-timeline-entry">
+  <div class="cv-timeline-date">
+    {% if entry.startDate and entry.startDate != '' %}
+      {% assign start_date = entry.startDate | split: '-' | slice: 0, 2 | join: '.' %}
+      {% assign end_date = entry.endDate | split: '-' | slice: 0, 2 | join: '.' | default: 'Present' %}
+      {{ start_date }} – {{ end_date }}
+    {% endif %}
+  </div>
+  <div class="cv-timeline-body">
+    <h3 data-toc-skip>
+      {% if entry.workurl and entry.workurl != '' %}
+        <a href="{{ entry.workurl }}">{{ include.title }}</a>
+      {% else %}
+        {{ include.title }}
+      {% endif %}
+    </h3>
+    {% if include.organization or entry.location %}
+      <p class="cv-timeline-meta">
+        {% if include.organization %}
+          {% if entry.url and entry.url != '' %}
+            <a href="{{ entry.url }}" target="_blank" rel="noopener noreferrer">{{ include.organization }}</a>
+          {% else %}
+            {{ include.organization }}
+          {% endif %}
+        {% endif %}
+        {% if entry.location %}
+          {% if include.organization %}<span aria-hidden="true"> · </span>{% endif %}
+          {{ entry.location }}
+        {% endif %}
+      </p>
+    {% endif %}
+    {% if entry.summary and entry.summary != '' %}
+      <p class="cv-timeline-summary">{{ entry.summary }}</p>
+    {% endif %}
+    {% if include.details and include.details.size > 0 %}
+      <ul class="cv-timeline-details">
+        {% for detail in include.details %}
+          <li>{{ detail }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  </div>
+</li>

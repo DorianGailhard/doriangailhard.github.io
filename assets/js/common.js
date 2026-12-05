@@ -1,4 +1,24 @@
 $(document).ready(function () {
+  const newsToggle = document.querySelector("[data-news-toggle]");
+  if (newsToggle) {
+    const newsTable = document.getElementById(newsToggle.getAttribute("aria-controls"));
+    const extraRows = newsTable.querySelectorAll("[data-extra-news]");
+    const label = newsToggle.querySelector("span");
+    extraRows.forEach((row) => {
+      row.inert = true;
+    });
+    newsTable.classList.add("news-collapsible");
+    newsToggle.hidden = false;
+    newsToggle.addEventListener("click", () => {
+      const expanded = newsToggle.getAttribute("aria-expanded") === "false";
+      extraRows.forEach((row) => {
+        row.inert = !expanded;
+      });
+      newsToggle.setAttribute("aria-expanded", String(expanded));
+      label.textContent = expanded ? "Show less news" : "Show all news";
+    });
+  }
+
   // add toggle functionality to abstract, award and bibtex buttons
   $("a.abstract").click(function () {
     $(this).parent().parent().find(".abstract.hidden").toggleClass("open");
@@ -26,6 +46,18 @@ $(document).ready(function () {
     var navSelector = "#toc-sidebar";
     var $myNav = $(navSelector);
     Toc.init($myNav);
+    const sidebar = $myNav[0].closest("details");
+    if (sidebar) {
+      const desktop = window.matchMedia("(min-width: 768px)");
+      const updateSidebar = () => { sidebar.open = desktop.matches; };
+      updateSidebar();
+      desktop.addEventListener("change", updateSidebar);
+      $myNav[0].addEventListener("click", (event) => {
+        if (!desktop.matches && event.target.closest("a")) {
+          sidebar.open = false;
+        }
+      });
+    }
     $("body").scrollspy({
       target: navSelector,
       offset: 100,
@@ -57,33 +89,38 @@ $(document).ready(function () {
   $('[data-toggle="popover"]').popover({
     trigger: "hover",
   });
-});
 
-
-function fitCvLocationText() {
-  const locations = Array.from(document.querySelectorAll(".cv .date-column .location-text"));
-  if (locations.length === 0) return;
-
-  // Restore natural flex sizing so wrapping follows the available date-column width.
-  locations.forEach((location) => {
-    location.style.width = "";
-  });
-
-  requestAnimationFrame(() => {
-    locations.forEach((location) => {
-      const range = document.createRange();
-      range.selectNodeContents(location);
-      const lines = Array.from(range.getClientRects()).filter((rect) => rect.width > 0);
-
-      // Multiline text only needs the width of its longest rendered line.
-      if (lines.length > 1) {
-        const longestLine = Math.max(...lines.map((line) => line.width));
-        location.style.width = Math.ceil(longestLine) + "px";
+  if ("IntersectionObserver" in window && window.matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+    const sections = [
+      ".post-header:not(.home-hero .post-header)",
+      ".home-hero",
+      ".home-page article > h2",
+      ".news:not(.latest-posts) .table-responsive",
+      ".latest-posts",
+      ".bibliography > li",
+      ".cv-section",
+      ".post-list > li",
+      ".projects .card",
+      ".course-item",
+      "#markdown-content > h3",
+      "#markdown-content > .row",
+      ".post:not(.home-page):not(.cv-page) > article > h4",
+      ".post:not(.home-page):not(.cv-page) > article > ul:not(.post-list)",
+    ];
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.remove("section-awaiting-view");
+          observer.unobserve(entry.target);
+        }
+      }
+    }, { rootMargin: "0px 0px -24px 0px" });
+    document.querySelectorAll(sections.join(", ")).forEach((section) => {
+      // Content already on screen should never blink as the observer starts.
+      if (section.getBoundingClientRect().top >= window.innerHeight) {
+        section.classList.add("section-reveal", "section-awaiting-view");
+        observer.observe(section);
       }
     });
-  });
-}
-
-document.addEventListener("DOMContentLoaded", fitCvLocationText);
-window.addEventListener("resize", fitCvLocationText);
-if (document.fonts) document.fonts.ready.then(fitCvLocationText);
+  }
+});

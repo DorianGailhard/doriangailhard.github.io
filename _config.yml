@@ -44,7 +44,7 @@ external_services:
 # will use title and url fields
 # Take a look to https://github.com/jekyll/jekyll-feed for more customization
 
-rss_icon: true
+rss_icon: false
 
 # -----------------------------------------------------------------------------
 # Layout
@@ -58,7 +58,7 @@ posts_in_search: true
 bib_search: true
 
 # Dimensions
-max_width: 930px
+max_width: 1260px
 
 # TODO: add layout settings (single page vs. multi-page)
 
@@ -379,10 +379,13 @@ filtered_bibtex_keywords:
     pdf,
     poster,
     preview,
+    publication_summary,
+    review_status,
     selected,
     slides,
     supp,
     video,
+    venue_label,
     website,
     phd,
   ]
