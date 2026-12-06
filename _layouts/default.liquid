@@ -16,11 +16,12 @@
   </head>
 
   <!-- Body -->
-  <body class="site-page">
+  <body id="site-top" class="site-page">
     <!-- Header -->
     {% include header.liquid %}
 
     <!-- Content -->
+    <div class="site-content">
     <main class="container site-main">
       {% if page.toc and page.toc.sidebar %}
         {% if page.toc.sidebar == 'right' %}
@@ -42,6 +43,8 @@
         {{ content }}
       {% endif %}
     </main>
+      {% include scripts/back_to_top.liquid %}
+    </div>
 
     <!-- Footer -->
     {% include footer.liquid %}

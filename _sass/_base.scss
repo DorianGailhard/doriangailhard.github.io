@@ -670,8 +670,8 @@ ul.task-list input[type="checkbox"] {
   z-index: 1030;
 }
 
-// Keep the full reading area available on short or narrow viewports.
-@media (max-width: 575.98px), (max-height: 500px) {
+// Keep the footer in flow on phones, including when browser controls resize the viewport.
+@media (max-width: 767.98px), (pointer: coarse) {
   .site-footer-fixed {
     position: static;
   }

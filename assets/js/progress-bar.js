@@ -5,11 +5,6 @@
   const progress = document.getElementById("progress");
 
   function updateProgress() {
-    if (footer) {
-      const bounds = footer.getBoundingClientRect();
-      const visibleHeight = Math.max(0, Math.min(root.clientHeight - bounds.top, bounds.height));
-      root.style.setProperty("--site-footer-visible-height", `${visibleHeight}px`);
-    }
     if (!progress) return;
     const remaining = root.scrollHeight - root.clientHeight;
     progress.value = remaining > 0 ? Math.max(0, Math.min(1, window.scrollY / remaining)) : 0;
@@ -24,7 +19,7 @@
 
   updateLayout();
   window.addEventListener("resize", updateLayout);
-  if (progress || footer) window.addEventListener("scroll", updateProgress, { passive: true });
+  if (progress) window.addEventListener("scroll", updateProgress, { passive: true });
 
   const observer = new ResizeObserver(updateLayout);
   for (const element of [header, footer, progress && document.body]) {
