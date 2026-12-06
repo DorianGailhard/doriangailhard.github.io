@@ -23,16 +23,13 @@ nav_order: 7
   <h2 id="service-seminars">Seminars</h2>
   <ul class="academic-list">
     <li>
-      <h3>Flow matching</h3>
-      <a class="academic-resource" href="{{ '/assets/pdf/Seminar_FM.pdf' | relative_url }}" aria-label="Slides for Flow matching"><i class="fa-regular fa-file-pdf" aria-hidden="true"></i> Slides</a>
+      <h3>Flow matching <a class="academic-resource" href="{{ '/assets/pdf/Seminar_FM.pdf' | relative_url }}" aria-label="Slides for Flow matching"><i class="fa-regular fa-file-pdf" aria-hidden="true"></i> Slides</a></h3>
     </li>
     <li>
-      <h3>Reinforcement learning</h3>
-      <a class="academic-resource" href="{{ '/assets/pdf/Seminar_RL.pdf' | relative_url }}" aria-label="Slides for Reinforcement learning"><i class="fa-regular fa-file-pdf" aria-hidden="true"></i> Slides</a>
+      <h3>Reinforcement learning <a class="academic-resource" href="{{ '/assets/pdf/Seminar_RL.pdf' | relative_url }}" aria-label="Slides for Reinforcement learning"><i class="fa-regular fa-file-pdf" aria-hidden="true"></i> Slides</a></h3>
     </li>
     <li>
-      <h3>Optimal and stochastic control and optimal transport for machine learning</h3>
-      <a class="academic-resource" href="{{ '/assets/pdf/Seminar_control_OT.pdf' | relative_url }}" aria-label="Slides for Optimal and stochastic control and optimal transport for machine learning"><i class="fa-regular fa-file-pdf" aria-hidden="true"></i> Slides</a>
+      <h3>Optimal and stochastic control and optimal transport for machine learning <a class="academic-resource" href="{{ '/assets/pdf/Seminar_control_OT.pdf' | relative_url }}" aria-label="Slides for Optimal and stochastic control and optimal transport for machine learning"><i class="fa-regular fa-file-pdf" aria-hidden="true"></i> Slides</a></h3>
     </li>
   </ul>
 </section>

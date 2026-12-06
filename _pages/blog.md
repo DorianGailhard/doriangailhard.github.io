@@ -22,20 +22,10 @@ pagination:
   <div class="tag-category-list">
     <div class="tag-category-items" role="list">
       {% for tag in site.display_tags %}
-        <span class="tag-category-item" role="listitem">
-          <i class="fa-solid fa-hashtag fa-sm"></i> <a href="{{ tag | slugify | prepend: '/blog/tag/' | relative_url }}">{{ tag }}</a>
-        </span>
-        {% unless forloop.last and site.display_categories.size == 0 %}
-          <span class="tag-category-separator" aria-hidden="true">&bull;</span>
-        {% endunless %}
+        <span role="listitem"><a class="tag-category-item" href="{{ tag | slugify | prepend: '/blog/tag/' | relative_url }}"><i class="fa-solid fa-hashtag fa-sm" aria-hidden="true"></i> {{ tag }}</a></span>
       {% endfor %}
       {% for category in site.display_categories %}
-        <span class="tag-category-item" role="listitem">
-          <i class="fa-solid fa-tag fa-sm"></i> <a href="{{ category | slugify | prepend: '/blog/category/' | relative_url }}">{{ category }}</a>
-        </span>
-        {% unless forloop.last %}
-          <span class="tag-category-separator" aria-hidden="true">&bull;</span>
-        {% endunless %}
+        <span role="listitem"><a class="tag-category-item" href="{{ category | slugify | prepend: '/blog/category/' | relative_url }}"><i class="fa-solid fa-tag fa-sm" aria-hidden="true"></i> {{ category }}</a></span>
       {% endfor %}
     </div>
   </div>
@@ -177,5 +167,3 @@ pagination:
 {% if page.pagination.enabled %}
 {% include pagination.liquid %}
 {% endif %}
-
-</div>

@@ -8,20 +8,44 @@ category: Personal
 related_publications: false
 images:
   slider: true
+  landscape_viewer: true
 ---
 
-<swiper-container keyboard="true" navigation="true" rewind="true">
-  <swiper-slide>{% include figure.liquid loading="eager" path="assets/img/flame-remembers/1.png" class="img-fluid rounded z-depth-1" %}</swiper-slide>
-  <swiper-slide>{% include figure.liquid loading="eager" path="assets/img/flame-remembers/2.png" class="img-fluid rounded z-depth-1" %}</swiper-slide>
-  <swiper-slide>{% include figure.liquid loading="eager" path="assets/img/flame-remembers/3.png" class="img-fluid rounded z-depth-1" %}</swiper-slide>
-  <swiper-slide>{% include figure.liquid loading="eager" path="assets/img/flame-remembers/4.png" class="img-fluid rounded z-depth-1" %}</swiper-slide>
-  <swiper-slide>{% include figure.liquid loading="eager" path="assets/img/flame-remembers/5.png" class="img-fluid rounded z-depth-1" %}</swiper-slide>
-  <swiper-slide>{% include figure.liquid loading="eager" path="assets/img/flame-remembers/6.png" class="img-fluid rounded z-depth-1" %}</swiper-slide>
+{% assign screenshots = (1..6) %}
+<swiper-container class="landscape-gallery" keyboard="true" navigation="true" loop="true">
+  {% for index in screenshots %}
+    {% capture screenshot %}assets/img/flame-remembers/{{ index }}.png{% endcapture %}
+    <swiper-slide>
+      <a class="landscape-preview" href="{{ screenshot | relative_url }}" data-screenshot-index="{{ forloop.index0 }}" aria-label="Enlarge game screenshot {{ index }}">
+        <img src="{{ screenshot | relative_url }}" width="1843" height="473" class="img-fluid rounded z-depth-1" alt="The Flame Remembers gameplay screenshot {{ index }}">
+      </a>
+    </swiper-slide>
+  {% endfor %}
 </swiper-container>
 
----
+<dialog class="landscape-viewer" aria-label="The Flame Remembers screenshots">
+  <div class="landscape-viewer-stage">
+    <div class="landscape-viewer-toolbar">
+      <span>The Flame Remembers</span>
+      <button class="landscape-viewer-close" type="button" aria-label="Close screenshot viewer" autofocus><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </div>
+    <div class="landscape-viewer-carousel">
+      <button class="landscape-viewer-prev" type="button" aria-label="Previous screenshot"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+      <swiper-container class="landscape-viewer-slides" init="false" loop="true">
+        {% for index in screenshots %}
+          {% capture screenshot %}assets/img/flame-remembers/{{ index }}.png{% endcapture %}
+          <swiper-slide>
+            <img src="{{ screenshot | relative_url }}" width="1843" height="473" alt="The Flame Remembers gameplay screenshot {{ index }}" draggable="false">
+          </swiper-slide>
+        {% endfor %}
+      </swiper-container>
+      <button class="landscape-viewer-next" type="button" aria-label="Next screenshot"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+    </div>
+    <output class="landscape-viewer-counter" aria-live="polite"></output>
+  </div>
+</dialog>
 
-<br>
+---
 
 A short game I made over a couple of days using Codex, partly to test the capabilities of GPT-5.6 and partly because I had the idea sitting in the back of my mind for some time.
 

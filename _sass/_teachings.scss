@@ -44,7 +44,8 @@
     display: inline-flex;
     align-items: center;
     gap: 0.35em;
-    padding-block: 0.15rem;
+    margin-inline-start: 0.45em;
+    white-space: nowrap;
     color: var(--global-text-color-light);
     font-size: 0.9rem;
     font-weight: 600;

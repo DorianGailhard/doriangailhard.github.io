@@ -60,10 +60,37 @@ function updateResponsiveAuthors(author) {
   author.style.whiteSpace = originalWhiteSpace;
 }
 
-function fitPublicationAuthors() {
-  document.querySelectorAll('.publications .author').forEach(updateResponsiveAuthors);
+const authorRows = document.querySelectorAll('.publications .author');
+const authorWidths = new WeakMap();
+const pendingAuthorRows = new Set();
+let authorFitFrame;
+
+function scheduleAuthorFit(author) {
+  pendingAuthorRows.add(author);
+  if (authorFitFrame !== undefined) return;
+  authorFitFrame = requestAnimationFrame(() => {
+    authorFitFrame = undefined;
+    for (const row of pendingAuthorRows) {
+      if (row.clientWidth) updateResponsiveAuthors(row);
+    }
+    pendingAuthorRows.clear();
+  });
 }
 
-document.addEventListener('DOMContentLoaded', fitPublicationAuthors);
-window.addEventListener('resize', fitPublicationAuthors);
-if (document.fonts) document.fonts.ready.then(fitPublicationAuthors);
+// Refit only when the author row actually changes width, not when a mobile
+// toolbar changes the viewport height or an author list is expanded.
+const authorResizeObserver = new ResizeObserver((entries) => {
+  for (const { target, contentRect } of entries) {
+    const { width } = contentRect;
+    if (!width || authorWidths.get(target) === width) continue;
+    authorWidths.set(target, width);
+    scheduleAuthorFit(target);
+  }
+});
+
+authorRows.forEach((author) => authorResizeObserver.observe(author));
+if (document.fonts?.status === 'loading') {
+  document.fonts.ready.then(() => {
+    authorRows.forEach(scheduleAuthorFit);
+  });
+}

@@ -84,8 +84,8 @@ We consider *rectilinear* wires, made only of horizontal and vertical segments. 
 
 Denote the edge set of the routing graph by $\mathcal E$, we distinguish:
 
-- $$L_{\mathrm{wire}} = \sum_{\{u,v\}:\,(u,v)\in\mathcal E\,\lor\,(v,u)\in\mathcal E} d_{\mathcal B}(u,v)$$: the total length of the physical wire connections. A shared connection is counted once, regardless of how many pairs use it or in which direction.
-- $$L_{\mathrm{route}} = \sum_{(i,t)\in\mathcal R}\sum_{(u,v)\in E(\pi_{i,t})} d_{\mathcal B}(u,v)$$: the sum of the lengths of all assigned communication routes. Here, a connection is counted each time a route uses it. This is used as a proxy for latency.
+- <span class="math-scroll" markdown="span">$$L_{\mathrm{wire}} = \sum_{\{u,v\}:\,(u,v)\in\mathcal E\,\lor\,(v,u)\in\mathcal E} d_{\mathcal B}(u,v)$$</span>: the total length of the physical wire connections. A shared connection is counted once, regardless of how many pairs use it or in which direction.
+- <span class="math-scroll" markdown="span">$$L_{\mathrm{route}} = \sum_{(i,t)\in\mathcal R}\sum_{(u,v)\in E(\pi_{i,t})} d_{\mathcal B}(u,v)$$</span>: the sum of the lengths of all assigned communication routes. Here, a connection is counted each time a route uses it. This is used as a proxy for latency.
 
 The goal is to find a feasible placement and routing that minimizes
 $

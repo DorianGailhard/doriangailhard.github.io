@@ -39,6 +39,8 @@ body {
   bottom: calc(var(--site-footer-height, 0px) + 1rem + env(safe-area-inset-bottom, 0px));
   display: grid;
   place-items: center;
+  line-height: 1;
+  z-index: 20;
   margin: 0 clamp(0.75rem, 2vw, 1.5rem) 1rem;
   flex: none;
   border-radius: 50%;
@@ -125,6 +127,11 @@ footer > .container {
   .section-awaiting-view:not(:focus-within, :target, :has(:target)) {
     opacity: 0;
     transform: translateY(0.6rem);
+  }
+
+  // Publication cards keep their scroll geometry while fading in.
+  .publications .section-awaiting-view {
+    transform: none;
   }
 }
 
