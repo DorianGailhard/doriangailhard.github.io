@@ -43,11 +43,11 @@
         {{ content }}
       {% endif %}
     </main>
-      {% include scripts/back_to_top.liquid %}
+      <div class="site-end{% if site.footer_fixed %} site-end-docked{% endif %}">
+        {% include scripts/back_to_top.liquid %}
+        {% include footer.liquid %}
+      </div>
     </div>
-
-    <!-- Footer -->
-    {% include footer.liquid %}
 
     <!-- JavaScripts -->
     {% include scripts.liquid %}

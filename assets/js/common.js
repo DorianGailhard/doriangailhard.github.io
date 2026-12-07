@@ -1,3 +1,22 @@
+{
+  const backToTop = document.getElementById("back-to-top");
+  if (backToTop) {
+    const updateVisibility = () => {
+      backToTop.inert = window.scrollY < 1;
+    };
+
+    window.addEventListener("scroll", updateVisibility, { passive: true });
+    window.addEventListener("pageshow", updateVisibility);
+    updateVisibility();
+
+    backToTop.addEventListener("click", (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      window.scrollTo({ top: 0 });
+    });
+  }
+}
+
 $(document).ready(function () {
   const newsToggle = document.querySelector("[data-news-toggle]");
   if (newsToggle) {

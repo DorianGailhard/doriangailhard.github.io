@@ -2,30 +2,29 @@
   const gallery = document.querySelector(".landscape-gallery");
   const dialog = document.querySelector(".landscape-viewer");
   const slides = dialog.querySelector("swiper-container");
-  const counter = dialog.querySelector("output");
+  const compact = window.matchMedia("(max-width: 767.98px)");
   const portrait = window.matchMedia("(max-width: 767.98px) and (orientation: portrait)");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const direction = () => (portrait.matches ? "vertical" : "horizontal");
 
-  function updateCounter(swiper) {
-    counter.value = `${swiper.realIndex + 1} / ${swiper.slides.length}`;
-  }
-
   gallery.addEventListener("click", (event) => {
     const preview = event.target.closest(".landscape-preview");
-    if (
-      !preview ||
-      event.defaultPrevented ||
-      event.ctrlKey ||
-      event.metaKey ||
-      event.shiftKey ||
-      event.altKey ||
-      !dialog.showModal ||
-      !slides.initialize
-    ) {
+    if (!preview) return;
+
+    // Handle preview clicks here so Medium Zoom's document handler cannot
+    // also open an image it previously attached on a wider viewport.
+    event.stopPropagation();
+    if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+
+    if (!compact.matches) {
+      if (typeof medium_zoom === "undefined") return;
+      event.preventDefault();
+      const image = preview.querySelector("img");
+      medium_zoom.attach(image).open({ target: image });
       return;
     }
 
+    if (!dialog.showModal || !slides.initialize) return;
     event.preventDefault();
     const index = Number(preview.dataset.screenshotIndex);
     dialog.showModal();
@@ -44,7 +43,7 @@
         prevEl: dialog.querySelector(".landscape-viewer-prev"),
         nextEl: dialog.querySelector(".landscape-viewer-next"),
       },
-      on: { afterInit: updateCounter, realIndexChange: updateCounter },
+      mousewheel: { enabled: true, eventsTarget: ".landscape-viewer", thresholdDelta: 6 },
     });
     slides.initialize();
   });

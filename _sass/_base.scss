@@ -664,19 +664,6 @@ ul.task-list input[type="checkbox"] {
   }
 }
 
-.site-footer-fixed {
-  position: fixed;
-  inset: auto 0 0;
-  z-index: 1030;
-}
-
-// Keep the footer in flow on phones, including when browser controls resize the viewport.
-@media (max-width: 767.98px), (pointer: coarse) {
-  .site-footer-fixed {
-    position: static;
-  }
-}
-
 // CV
 
 .cv {
@@ -1756,23 +1743,31 @@ html.transition *:after {
   width: 100%;
 }
 
-swiper-container {
+// Swiper clips its moving track. Keep the built-in arrows in CSS side gutters
+// outside the images, without changing Swiper's clipping or adding JS.
+swiper-container[navigation="true"] {
   --slider-gutter: clamp(1.65rem, 4vw, 2.75rem);
   --swiper-navigation-size: clamp(0.9rem, 1.8vw, 1.3rem);
   --swiper-navigation-sides-offset: calc((var(--slider-gutter) - var(--swiper-navigation-size)) / 2);
   --swiper-navigation-color: var(--global-text-color-light);
   --swiper-pagination-color: var(--global-text-color-light);
   --swiper-pagination-bullet-inactive-color: var(--global-text-color);
-}
 
-// Reserve side gutters inside Swiper's viewport for its built-in arrows.
-swiper-container[navigation="true"] swiper-slide {
-  box-sizing: border-box;
-  padding-inline: var(--slider-gutter);
+  swiper-slide {
+    box-sizing: border-box;
+    padding-inline: var(--slider-gutter);
+  }
 }
 
 swiper-container:not(:defined) > swiper-slide:not(:first-child) {
   display: none;
+}
+
+// Match Swiper's block layout before the browser upgrades the custom elements.
+// Inline custom elements don't reserve the slide's padding around block images.
+swiper-container[navigation="true"]:not(:defined),
+swiper-container[navigation="true"]:not(:defined) > swiper-slide:first-child {
+  display: block;
 }
 
 .landscape-preview {
@@ -1840,7 +1835,7 @@ html:has(.landscape-viewer[open]) {
 .landscape-viewer-stage {
   box-sizing: border-box;
   display: grid;
-  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-rows: auto minmax(0, 1fr);
   gap: 0.65rem;
   width: 100%;
   height: 100%;
@@ -1855,14 +1850,16 @@ html:has(.landscape-viewer[open]) {
     padding: 0;
     border: 1px solid rgb(255 255 255 / 22%);
     border-radius: 50%;
-    background: rgb(255 255 255 / 8%);
+    background-color: rgb(16 17 19 / 25%);
+    backdrop-filter: blur(5px);
     color: inherit;
+    text-shadow: 0 1px 3px rgb(0 0 0 / 80%);
     cursor: pointer;
     transition: background-color 150ms ease;
 
     &:hover,
     &:focus-visible {
-      background: rgb(255 255 255 / 18%);
+      background-color: rgb(16 17 19 / 45%);
     }
 
     &:focus-visible {
@@ -1884,19 +1881,25 @@ html:has(.landscape-viewer[open]) {
 }
 
 .landscape-viewer-carousel {
+  container-type: size;
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: clamp(0.5rem, 2vw, 1.5rem);
+  place-items: center;
   min-height: 0;
   transform: scale(0.98);
   transition: transform var(--viewer-fade-duration) ease;
 }
 
+.landscape-viewer-frame {
+  position: relative;
+  width: min(100cqw, calc(100cqh * var(--screenshot-ratio)));
+  aspect-ratio: var(--screenshot-ratio);
+}
+
 .landscape-viewer-slides {
-  container-type: size;
-  width: 100%;
-  height: 100%;
+  position: absolute;
+  inset: 0;
+  border-radius: 0.4rem;
+  overflow: hidden;
   touch-action: none;
 
   &::part(container) {
@@ -1908,33 +1911,45 @@ html:has(.landscape-viewer[open]) {
   }
 
   img {
-    position: absolute;
-    inset: 50% auto auto 50%;
-    width: auto;
-    height: auto;
-    max-width: 100%;
-    max-height: 100%;
-    border-radius: 0.4rem;
-    transform: translate(-50%, -50%);
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
   }
 }
 
-.landscape-viewer-counter {
-  justify-self: center;
-  padding: 0.2rem 0.75rem;
-  border: 1px solid rgb(255 255 255 / 14%);
-  border-radius: 2rem;
-  background: rgb(255 255 255 / 8%);
-  color: inherit;
-  font-size: 0.85rem;
-  font-variant-numeric: tabular-nums;
+.landscape-viewer-frame button {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.landscape-viewer-prev {
+  left: 0.5rem;
+}
+
+.landscape-viewer-next {
+  right: 0.5rem;
 }
 
 @media (max-width: 767.98px) and (orientation: portrait) {
-  .landscape-viewer-carousel {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto minmax(0, 1fr) auto;
-    justify-items: center;
+  .landscape-viewer-frame {
+    width: min(100cqw, calc(100cqh / var(--screenshot-ratio)));
+    aspect-ratio: calc(1 / var(--screenshot-ratio));
+
+    button {
+      inset: auto auto auto 50%;
+      transform: translateX(-50%);
+    }
+
+    .landscape-viewer-prev {
+      top: 0.5rem;
+    }
+
+    .landscape-viewer-next {
+      bottom: 0.5rem;
+    }
   }
 
   .landscape-viewer-prev i,
@@ -1943,8 +1958,11 @@ html:has(.landscape-viewer[open]) {
   }
 
   .landscape-viewer-slides img {
-    max-width: 100cqh;
-    max-height: 100cqw;
+    position: absolute;
+    inset: 50% auto auto 50%;
+    width: calc(100% * var(--screenshot-ratio));
+    height: auto;
+    max-width: none;
     transform: translate(-50%, -50%) rotate(90deg);
   }
 }

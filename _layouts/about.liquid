@@ -50,8 +50,8 @@ layout: default
       {% if page.profile.image_mobile %}
         <aside class="home-mobile-profile">
           <picture>
-            <source media="(max-width: 575px)" srcset="{{ page.profile.image_mobile | prepend: 'assets/img/' | relative_url }}">
-            <img class="z-depth-1" alt="Portrait of {{ site.first_name }} {{ site.last_name }}" width="164" height="164">
+            <source media="(max-width: 575.98px)" srcset="{{ page.profile.image_mobile | prepend: 'assets/img/' | relative_url | bust_file_cache }}">
+            <img class="z-depth-1" alt="Portrait of {{ site.first_name }} {{ site.last_name }}" width="397" height="397">
           </picture>
           {{ research_link }}
         </aside>

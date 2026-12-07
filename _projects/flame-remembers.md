@@ -12,12 +12,14 @@ images:
 ---
 
 {% assign screenshots = (1..6) %}
-<swiper-container class="landscape-gallery" keyboard="true" navigation="true" loop="true">
+{% assign screenshot_width = 1843 %}
+{% assign screenshot_height = 473 %}
+<swiper-container class="landscape-gallery" keyboard="true" navigation="true" loop="true" mousewheel-enabled="true" mousewheel-force-to-axis="true">
   {% for index in screenshots %}
     {% capture screenshot %}assets/img/flame-remembers/{{ index }}.png{% endcapture %}
     <swiper-slide>
       <a class="landscape-preview" href="{{ screenshot | relative_url }}" data-screenshot-index="{{ forloop.index0 }}" aria-label="Enlarge game screenshot {{ index }}">
-        <img src="{{ screenshot | relative_url }}" width="1843" height="473" class="img-fluid rounded z-depth-1" alt="The Flame Remembers gameplay screenshot {{ index }}">
+        <img src="{{ screenshot | relative_url }}" width="{{ screenshot_width }}" height="{{ screenshot_height }}" class="img-fluid rounded z-depth-1" alt="The Flame Remembers gameplay screenshot {{ index }}">
       </a>
     </swiper-slide>
   {% endfor %}
@@ -30,18 +32,19 @@ images:
       <button class="landscape-viewer-close" type="button" aria-label="Close screenshot viewer" autofocus><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
     </div>
     <div class="landscape-viewer-carousel">
-      <button class="landscape-viewer-prev" type="button" aria-label="Previous screenshot"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
-      <swiper-container class="landscape-viewer-slides" init="false" loop="true">
-        {% for index in screenshots %}
-          {% capture screenshot %}assets/img/flame-remembers/{{ index }}.png{% endcapture %}
-          <swiper-slide>
-            <img src="{{ screenshot | relative_url }}" width="1843" height="473" alt="The Flame Remembers gameplay screenshot {{ index }}" draggable="false">
-          </swiper-slide>
-        {% endfor %}
-      </swiper-container>
-      <button class="landscape-viewer-next" type="button" aria-label="Next screenshot"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+      <div class="landscape-viewer-frame" style="--screenshot-ratio: calc({{ screenshot_width }} / {{ screenshot_height }});">
+        <button class="landscape-viewer-prev" type="button" aria-label="Previous screenshot"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+        <swiper-container class="landscape-viewer-slides" init="false" loop="true">
+          {% for index in screenshots %}
+            {% capture screenshot %}assets/img/flame-remembers/{{ index }}.png{% endcapture %}
+            <swiper-slide>
+              <img src="{{ screenshot | relative_url }}" width="{{ screenshot_width }}" height="{{ screenshot_height }}" alt="The Flame Remembers gameplay screenshot {{ index }}" draggable="false">
+            </swiper-slide>
+          {% endfor %}
+        </swiper-container>
+        <button class="landscape-viewer-next" type="button" aria-label="Next screenshot"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+      </div>
     </div>
-    <output class="landscape-viewer-counter" aria-live="polite"></output>
   </div>
 </dialog>
 
