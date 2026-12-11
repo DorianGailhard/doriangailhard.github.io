@@ -39,7 +39,7 @@ ninja.data = [{
           },
         },{id: "nav-service",
           title: "Service",
-          description: "Teaching, seminar slides, peer review, and workshop activities.",
+          description: "Teaching, seminar slides, peer review, conferences, and workshops.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/service/";
