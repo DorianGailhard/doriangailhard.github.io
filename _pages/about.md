@@ -15,7 +15,7 @@ selected_papers: true # includes a list of papers marked as "selected={true}"
 social: true # includes social icons at the bottom of the page
 ---
 
-I am a PhD student in Artificial Intelligence at [Télécom Paris](https://www.telecom-paris.fr/) ([LTCI](https://www.telecom-paris.fr/en/research/labs/information-processing-ltci), [COMELEC](https://www.telecom-paris.fr/en/school/departments/communications-electronics)). My expected defense date is in September 2027.
+I am a PhD student in Artificial Intelligence at [Télécom Paris](https://www.telecom-paris.fr/) ([LTCI](https://www.telecom-paris.fr/en/research/labs/information-processing-ltci), [COMELEC](https://www.telecom-paris.fr/en/school/departments/communications-electronics)), with an expected defense date in September 2027.
 
 My research focuses on scalable machine learning methods for graph and hypergraph generation and structured combinatorial systems, with applications to [electronic design automation (EDA)](https://en.wikipedia.org/wiki/Electronic_design_automation).
 
