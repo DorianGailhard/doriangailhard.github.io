@@ -2,7 +2,7 @@
 layout: page
 permalink: /service/
 title: Service
-description: Teaching, seminar slides, peer review, and workshop activities.
+description: Teaching, seminar slides, peer review, conferences, and workshops.
 nav: true
 nav_order: 7
 ---
@@ -58,25 +58,58 @@ nav_order: 7
   </ul>
 </section>
 
-<section class="cv-section" aria-labelledby="workshops">
-  <h2 id="workshops">Workshops</h2>
+<section class="cv-section" aria-labelledby="events-attended">
+  <h2 id="events-attended">Conferences and Workshops</h2>
+  <h3 class="academic-group-heading" id="attended-conferences">Conferences</h3>
+  <ul class="academic-list" aria-labelledby="attended-conferences">
+    <li>
+      <div>
+        <h4><a href="https://ellis.eu/events/ellis-unconference-2026">ELLIS UnConference 2026</a><span class="academic-location">, Paris, France</span></h4>
+      </div>
+    </li>
+    <li>
+      <div>
+        <h4><a href="https://icml.cc/Conferences/2026">ICML 2026</a><span class="academic-location">, Seoul, South Korea</span></h4>
+      </div>
+    </li>
+    <li>
+      <div>
+        <h4><a href="https://aaai.org/conference/aaai/aaai-25/">AAAI-25</a><span class="academic-location">, Philadelphia, USA</span></h4>
+      </div>
+    </li>
+    <li>
+      <div>
+        <h4><a href="https://neuripsinparis.github.io/neurips2024paris/">NeurIPS@Paris 2024</a><span class="academic-location">, Paris, France</span></h4>
+      </div>
+    </li>
+  </ul>
+  <h3 class="academic-group-heading" id="attended-workshops">Workshops</h3>
+  <ul class="academic-list" aria-labelledby="attended-workshops">
+    <li>
+      <div>
+        <h4><a href="https://sites.google.com/view/learning-on-graph-paris-meetup/">Learning on Graphs Paris Meetup 2026</a><span class="academic-location">, Saclay, France</span></h4>
+      </div>
+    </li>
+    <li>
+      <div>
+        <h4><a href="https://www.lix.polytechnique.fr/computer-vision-workshop/">IP Paris Computer Vision Workshop 2025</a><span class="academic-location">, Saclay, France</span></h4>
+      </div>
+    </li>
+    <li>
+      <div>
+        <h4><a href="https://sites.google.com/view/calistaworkshop2024paris/home">CaLISTA Workshop on Geometry-Informed Machine Learning</a><span class="academic-location">, Paris, France</span></h4>
+      </div>
+    </li>
+  </ul>
+</section>
+
+<section class="cv-section" aria-labelledby="event-organization">
+  <h2 id="event-organization">Event Organization</h2>
   <ul class="academic-list">
     <li>
       <div>
         <h3><a href="https://eds2024.github.io/">ELLIS Doctoral Symposium on AI &amp; Sustainability</a></h3>
         <p>Helped organize</p>
-      </div>
-    </li>
-    <li>
-      <div>
-        <h3><a href="https://sites.google.com/view/calistaworkshop2024paris/home">CaLISTA Workshop on Geometry-Informed Machine Learning</a></h3>
-        <p>Attended</p>
-      </div>
-    </li>
-    <li>
-      <div>
-        <h3><a href="https://sites.google.com/view/learning-on-graph-paris-meetup/">Learning on Graphs Paris Meetup 2026</a></h3>
-        <p>Attended</p>
       </div>
     </li>
   </ul>

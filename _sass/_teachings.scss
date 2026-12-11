@@ -2,10 +2,30 @@
  * Teachings/Courses styles
  *****************************/
 
+.academic-group-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 0 0.25rem;
+  color: var(--global-text-color-light);
+  font-size: 1.08rem;
+  font-weight: 600;
+
+  &::after {
+    content: "";
+    flex: 1;
+    border-top: 1px solid var(--global-divider-color);
+  }
+}
+
 .academic-list {
   list-style: none;
   padding: 0;
   margin: 0;
+
+  + .academic-group-heading {
+    margin-block-start: 1.4rem;
+  }
 
   > li {
     display: flex;
@@ -24,7 +44,8 @@
     }
   }
 
-  h3 {
+  h3,
+  h4 {
     margin: 0;
     font-size: 1.08rem;
     font-weight: 650;
@@ -38,6 +59,11 @@
   p {
     margin: 0.18rem 0 0;
     color: var(--global-text-color-light);
+  }
+
+  .academic-location {
+    color: var(--global-text-color-light);
+    font-weight: normal;
   }
 
   .academic-resource {
@@ -58,6 +84,14 @@
     &:focus-visible {
       color: var(--global-theme-color);
     }
+  }
+}
+
+.academic-group-heading + .academic-list > li {
+  padding-block: 0.35rem;
+
+  + li {
+    border-top: 0;
   }
 }
 
