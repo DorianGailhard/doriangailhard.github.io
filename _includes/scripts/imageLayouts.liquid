@@ -8,11 +8,6 @@
     ></script>
   {% endif %}
   {% if page.images.slider %}
-    <script
-      defer
-      src="{{ site.third_party_libraries.swiper.url.js }}"
-      integrity="{{ site.third_party_libraries.swiper.integrity.js }}"
-      crossorigin="anonymous"
-    ></script>
+    {% include scripts/swiper.liquid %}
   {% endif %}
 {% endif %}

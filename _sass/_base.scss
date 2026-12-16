@@ -1032,20 +1032,33 @@ ul.task-list input[type="checkbox"] {
   padding-inline: 0;
 }
 
-// Single figures stay within the reading area. Explicit groups are swipeable on phones.
+// Figures stay within the reading area without affecting the zoom overlay.
 .site-main figure img:not(.medium-zoom-image--opened) {
   max-width: 100%;
 }
 
-@media (max-width: 575.98px) {
-  .blog-post figure img:not(.medium-zoom-image--opened) {
-    display: block;
-    width: auto;
-    max-height: 65svh;
-    margin-inline: auto;
-    object-fit: contain;
-  }
+.blog-post #markdown-content {
+  --blog-figure-max-height: min(65svh, 36rem);
+}
 
+.blog-post #markdown-content figure img:not(.medium-zoom-image--opened) {
+  display: block;
+  width: auto;
+  height: auto;
+  max-block-size: var(--blog-figure-max-height);
+  margin-inline: auto;
+}
+
+// Size the floorplan slider around its widest image plus both arrow gutters.
+// The screenshots vary slightly in aspect ratio; 0.70 bounds the whole set.
+.blog-post .routing-solutions {
+  width: 100%;
+  max-width: calc(var(--blog-figure-max-height) * 0.70 + 2 * var(--slider-gutter));
+  margin-inline: auto;
+}
+
+// Explicit galleries are swipeable on phones.
+@media (max-width: 575.98px) {
   .blog-post .row.figure-gallery {
     flex-wrap: nowrap;
     justify-content: flex-start !important;
@@ -1060,10 +1073,6 @@ ul.task-list input[type="checkbox"] {
       max-width: 90%;
       padding-inline: 0;
       scroll-snap-align: start;
-    }
-
-    img:not(.medium-zoom-image--opened) {
-      width: 100%;
     }
   }
 }
@@ -1770,9 +1779,8 @@ swiper-container[navigation="true"]:not(:defined) > swiper-slide:first-child {
   display: block;
 }
 
-.landscape-preview {
-  display: block;
-  cursor: zoom-in;
+.landscape-gallery figure {
+  margin: 0;
 
   img {
     display: block;

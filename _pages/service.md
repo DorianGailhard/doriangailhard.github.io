@@ -58,8 +58,20 @@ nav_order: 7
   </ul>
 </section>
 
+<section class="cv-section" aria-labelledby="event-organization">
+  <h2 id="event-organization">Event Organization</h2>
+  <ul class="academic-list">
+    <li>
+      <div>
+        <h3><a href="https://eds2024.github.io/">ELLIS Doctoral Symposium on AI &amp; Sustainability</a></h3>
+        <p>Helped organize</p>
+      </div>
+    </li>
+  </ul>
+</section>
+
 <section class="cv-section" aria-labelledby="events-attended">
-  <h2 id="events-attended">Conferences and Workshops</h2>
+  <h2 id="events-attended">Attendance</h2>
   <h3 class="academic-group-heading" id="attended-conferences">Conferences</h3>
   <ul class="academic-list" aria-labelledby="attended-conferences">
     <li>
@@ -98,18 +110,6 @@ nav_order: 7
     <li>
       <div>
         <h4><a href="https://sites.google.com/view/calistaworkshop2024paris/home">CaLISTA Workshop on Geometry-Informed Machine Learning</a><span class="academic-location">, Paris, France</span></h4>
-      </div>
-    </li>
-  </ul>
-</section>
-
-<section class="cv-section" aria-labelledby="event-organization">
-  <h2 id="event-organization">Event Organization</h2>
-  <ul class="academic-list">
-    <li>
-      <div>
-        <h3><a href="https://eds2024.github.io/">ELLIS Doctoral Symposium on AI &amp; Sustainability</a></h3>
-        <p>Helped organize</p>
       </div>
     </li>
   </ul>

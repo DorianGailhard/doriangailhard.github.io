@@ -282,12 +282,7 @@
     <script defer src="{{ '/assets/js/photoswipe-setup.js' | relative_url }}" type="module"></script>
   {% endif %}
   {% if page.images.slider %}
-    <script
-      defer
-      src="{{ site.third_party_libraries.swiper.url.js }}"
-      integrity="{{ site.third_party_libraries.swiper.integrity.js }}"
-      crossorigin="anonymous"
-    ></script>
+    {% include scripts/swiper.liquid %}
   {% endif %}
   {% if page.images.landscape_viewer %}
     <script defer src="{{ '/assets/js/landscape-viewer.js' | relative_url | bust_file_cache }}"></script>

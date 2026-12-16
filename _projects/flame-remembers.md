@@ -17,10 +17,9 @@ images:
 <swiper-container class="landscape-gallery" keyboard="true" navigation="true" loop="true" mousewheel-enabled="true" mousewheel-force-to-axis="true">
   {% for index in screenshots %}
     {% capture screenshot %}assets/img/flame-remembers/{{ index }}.png{% endcapture %}
-    <swiper-slide>
-      <a class="landscape-preview" href="{{ screenshot | relative_url }}" data-screenshot-index="{{ forloop.index0 }}" aria-label="Enlarge game screenshot {{ index }}">
-        <img src="{{ screenshot | relative_url }}" width="{{ screenshot_width }}" height="{{ screenshot_height }}" class="img-fluid rounded z-depth-1" alt="The Flame Remembers gameplay screenshot {{ index }}">
-      </a>
+    {% capture screenshot_alt %}The Flame Remembers gameplay screenshot {{ index }}{% endcapture %}
+    <swiper-slide data-screenshot-index="{{ forloop.index0 }}">
+      {% include figure.liquid loading="eager" path=screenshot width=screenshot_width height=screenshot_height alt=screenshot_alt class="img-fluid rounded z-depth-1" zoomable=true avoid_scaling=true %}
     </swiper-slide>
   {% endfor %}
 </swiper-container>

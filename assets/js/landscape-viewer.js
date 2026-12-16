@@ -8,25 +8,15 @@
   const direction = () => (portrait.matches ? "vertical" : "horizontal");
 
   gallery.addEventListener("click", (event) => {
-    const preview = event.target.closest(".landscape-preview");
-    if (!preview) return;
+    const image = event.target.closest("img[data-zoomable]");
+    if (!image || !compact.matches || !dialog.showModal || !slides.initialize) return;
 
-    // Handle preview clicks here so Medium Zoom's document handler cannot
-    // also open an image it previously attached on a wider viewport.
+    // On small screens only, use the rotated viewer instead of Medium Zoom.
     event.stopPropagation();
     if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
 
-    if (!compact.matches) {
-      if (typeof medium_zoom === "undefined") return;
-      event.preventDefault();
-      const image = preview.querySelector("img");
-      medium_zoom.attach(image).open({ target: image });
-      return;
-    }
-
-    if (!dialog.showModal || !slides.initialize) return;
     event.preventDefault();
-    const index = Number(preview.dataset.screenshotIndex);
+    const index = Number(image.closest("swiper-slide").dataset.screenshotIndex);
     dialog.showModal();
     if (slides.swiper) {
       slides.swiper.changeDirection(direction(), false);
