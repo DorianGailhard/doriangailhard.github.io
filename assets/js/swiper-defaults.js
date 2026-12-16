@@ -1,0 +1,1 @@
+for(const e of document.querySelectorAll("swiper-container:not([loop]):not([rewind])"))e.querySelectorAll(":scope > swiper-slide").length>1&&e.setAttribute("loop","true");
