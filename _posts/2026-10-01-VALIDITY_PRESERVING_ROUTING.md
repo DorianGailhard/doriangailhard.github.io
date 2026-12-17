@@ -2,7 +2,7 @@
 layout: post
 title: "Validity-Preserving Hierarchical RL for Joint Routing and Switch Placement in EDA"
 date: 2026-10-01
-description: "Under review."
+description: "Accepted at ICLR 2027."
 tags: machine-learning graph-theory combinatorial-optimization RL EDA
 categories: papers
 related_publications: true
@@ -12,7 +12,7 @@ toc:
   sidebar: true
 ---
 
-This post presents our paper, **Validity-Preserving Hierarchical RL for Joint Routing and Switch Placement in EDA** {% cite gailhard2026routing %}, currently under review. It proposes a hierarchical framework for jointly optimizing switch placement and logical communication routes in Electronic Design Automation (EDA).
+This post presents our paper, **Validity-Preserving Hierarchical RL for Joint Routing and Switch Placement in EDA** {% cite gailhard2026routing %}, accepted at ICLR 2027. It proposes a hierarchical framework for jointly optimizing switch placement and logical communication routes in Electronic Design Automation (EDA).
 
 **TL;DR:** Part of designing an on-chip communication network involves placing switches (routers that redirect incoming packets toward their destination), choosing the physical connections between components, and assigning a route to each pair of communicating components. We introduce a hierarchical framework to optimize these decisions jointly using Reinforcement Learning (RL). The process starts with a single switch connecting all communicating pairs, and iteratively "zooms in" to refine the routing. At each step, it duplicates a switch, places the two copies, and locally refines the routes that traversed the original switch. After each complete cycle, every communicating pair still has exactly one assigned loop-free route. Under our simplified model, this restricted search space also contains at least one optimum, so the search does not have to spend most of its compute on designs that violate the routing constraints.
 
@@ -282,14 +282,11 @@ This work is a first step toward scalable, automated joint routing and switch pl
 When using our work, please cite our paper:
 
 ```bibtex
-@misc{gailhard2026routing,
+@inproceedings{gailhard2026routing,
   title={Validity-Preserving Hierarchical RL for Joint Routing and Switch Placement in EDA},
   author={Gailhard, Dorian and Lecerf, Ugo and Tartaglione, Enzo and Conte, Donatello and Naviner, Lirida and Giraldo, Jhony H.},
-  year={2026},
-  eprint={2609.39749},
-  archivePrefix={arXiv},
-  primaryClass={cs.LG},
-  url={https://arxiv.org/abs/2609.39749}
+  booktitle={International Conference on Learning Representations},
+  year={2027}
 }
 ```
 
