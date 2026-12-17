@@ -48,7 +48,7 @@ ninja.data = [{
         
           title: "Validity-Preserving Hierarchical RL for Joint Routing and Switch Placement in EDA",
         
-        description: "Under review.",
+        description: "Accepted at ICLR 2027.",
         section: "Posts",
         handler: () => {
           
@@ -59,7 +59,7 @@ ninja.data = [{
         
           title: "FAHNES: Feature-aware (Hyper)graph Generation via Next-Scale Prediction",
         
-        description: "Accepted at ICML-26.",
+        description: "Accepted at ICML 2026.",
         section: "Posts",
         handler: () => {
           
@@ -70,7 +70,7 @@ ninja.data = [{
         
           title: "HYGENE: A Diffusion-based Hypergraph Generation Method",
         
-        description: "Accepted at AAAI-25.",
+        description: "Accepted at AAAI 2025.",
         section: "Posts",
         handler: () => {
           
@@ -80,11 +80,14 @@ ninja.data = [{
       },{id: "news-i-started-a-phd-at-télécom-paris-advised-by-jhony-giraldo-enzo-tartaglione-and-lirida-naviner-the-phd-focuses-on-generative-models-and-graph-theory-and-aims-at-developing-deep-learning-methods-able-to-automate-parts-of-the-design-of-electronic-systems",
           title: 'I started a PhD at Télécom Paris. Advised by Jhony Giraldo, Enzo Tartaglione...',
           description: "",
-          section: "News",},{id: "news-our-paper-hygene-a-diffusion-based-hypergraph-generation-method-has-been-accepted-at-aaai",
-          title: 'Our paper “HYGENE: A Diffusion-based Hypergraph Generation Method” has been accepted at AAAI....',
+          section: "News",},{id: "news-our-paper-hygene-a-diffusion-based-hypergraph-generation-method-has-been-accepted-at-aaai-2025",
+          title: 'Our paper “HYGENE: A Diffusion-based Hypergraph Generation Method” has been accepted at AAAI...',
           description: "",
-          section: "News",},{id: "news-our-paper-feature-aware-hyper-graph-generation-via-next-scale-prediction-has-been-accepted-at-icml",
-          title: 'Our paper “Feature-aware (Hyper)graph Generation via Next-Scale Prediction” has been accepted at ICML....',
+          section: "News",},{id: "news-our-paper-feature-aware-hyper-graph-generation-via-next-scale-prediction-has-been-accepted-at-icml-2026",
+          title: 'Our paper “Feature-aware (Hyper)graph Generation via Next-Scale Prediction” has been accepted at ICML...',
+          description: "",
+          section: "News",},{id: "news-our-paper-validity-preserving-hierarchical-rl-for-joint-routing-and-switch-placement-in-eda-has-been-accepted-at-iclr-2027",
+          title: 'Our paper “Validity-Preserving Hierarchical RL for Joint Routing and Switch Placement in EDA”...',
           description: "",
           section: "News",},{id: "projects-the-flame-remembers",
           title: 'The Flame Remembers',
