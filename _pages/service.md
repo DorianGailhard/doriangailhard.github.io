@@ -2,7 +2,7 @@
 layout: page
 permalink: /service/
 title: Service
-description: Teaching, seminar slides, peer review, conferences, and workshops.
+description: Teaching, seminar slides, peer review, research funding, conferences, and workshops.
 nav: true
 nav_order: 7
 ---
@@ -36,23 +36,20 @@ nav_order: 7
 
 <section class="cv-section" aria-labelledby="reviewing">
   <h2 id="reviewing">Reviewing</h2>
-  <ul class="academic-list">
+  <ul class="academic-list academic-list-compact">
     <li>
       <div>
         <h3><a href="https://neurips.cc/virtual/2025/workshop/109579">NeurIPS 2025 Workshop: New Perspectives in Graph Machine Learning</a></h3>
-        <p>Reviewer</p>
       </div>
     </li>
     <li>
       <div>
         <h3><a href="https://signalprocessingsociety.org/publications-resources/ieee-transactions-signal-and-information-processing-over-networks">IEEE Transactions on Signal and Information Processing over Networks</a></h3>
-        <p>Reviewer</p>
       </div>
     </li>
     <li>
       <div>
         <h3><a href="https://logconference.org/">Learning on Graphs 2026</a></h3>
-        <p>Reviewer</p>
       </div>
     </li>
   </ul>
@@ -70,10 +67,23 @@ nav_order: 7
   </ul>
 </section>
 
+<section class="cv-section" aria-labelledby="funding">
+  <h2 id="funding">Funding</h2>
+  <ul class="academic-list">
+    <li>
+      <div>
+        <h3>Hi! PARIS Collaborative Project Grant<span class="academic-location"> · GNOME</span></h3>
+        <p>€7,500 · <time datetime="2026-11-12">November 2026</time></p>
+        <p>Supports a research visit to EPFL on one-step graph generative models.</p>
+      </div>
+    </li>
+  </ul>
+</section>
+
 <section class="cv-section" aria-labelledby="events-attended">
   <h2 id="events-attended">Attendance</h2>
   <h3 class="academic-group-heading" id="attended-conferences">Conferences</h3>
-  <ul class="academic-list" aria-labelledby="attended-conferences">
+  <ul class="academic-list academic-list-compact" aria-labelledby="attended-conferences">
     <li>
       <div>
         <h4><a href="https://ellis.eu/events/ellis-unconference-2026">ELLIS UnConference 2026</a><span class="academic-location">, Paris, France</span></h4>
@@ -86,7 +96,7 @@ nav_order: 7
     </li>
     <li>
       <div>
-        <h4><a href="https://aaai.org/conference/aaai/aaai-25/">AAAI-25</a><span class="academic-location">, Philadelphia, USA</span></h4>
+        <h4><a href="https://aaai.org/conference/aaai/aaai-25/">AAAI 2025</a><span class="academic-location">, Philadelphia, USA</span></h4>
       </div>
     </li>
     <li>
@@ -96,7 +106,7 @@ nav_order: 7
     </li>
   </ul>
   <h3 class="academic-group-heading" id="attended-workshops">Workshops</h3>
-  <ul class="academic-list" aria-labelledby="attended-workshops">
+  <ul class="academic-list academic-list-compact" aria-labelledby="attended-workshops">
     <li>
       <div>
         <h4><a href="https://sites.google.com/view/learning-on-graph-paris-meetup/">Learning on Graphs Paris Meetup 2026</a><span class="academic-location">, Saclay, France</span></h4>
