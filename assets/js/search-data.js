@@ -39,7 +39,7 @@ ninja.data = [{
           },
         },{id: "nav-service",
           title: "Service",
-          description: "Teaching, seminar slides, peer review, conferences, and workshops.",
+          description: "Teaching, seminar slides, peer review, research funding, conferences, and workshops.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/service/";
@@ -85,6 +85,9 @@ ninja.data = [{
           description: "",
           section: "News",},{id: "news-our-paper-feature-aware-hyper-graph-generation-via-next-scale-prediction-has-been-accepted-at-icml-2026",
           title: 'Our paper “Feature-aware (Hyper)graph Generation via Next-Scale Prediction” has been accepted at ICML...',
+          description: "",
+          section: "News",},{id: "news-we-received-a-7-500-hi-paris-grant-for-a-research-visit-to-epfl",
+          title: 'We received a €7,500 Hi! PARIS grant for a research visit to EPFL....',
           description: "",
           section: "News",},{id: "news-our-paper-validity-preserving-hierarchical-rl-for-joint-routing-and-switch-placement-in-eda-has-been-accepted-at-iclr-2027",
           title: 'Our paper “Validity-Preserving Hierarchical RL for Joint Routing and Switch Placement in EDA”...',
