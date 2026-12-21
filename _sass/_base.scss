@@ -1275,12 +1275,15 @@ ul.task-list input[type="checkbox"] {
       }
     }
 
-    .publication-summary {
-      margin: 0.55rem 0 0.75rem;
-      color: var(--global-text-color-light);
+    .publication-summary,
+    .publication-heading .author {
       font-size: 0.98rem;
       line-height: 1.45;
-      max-width: 70ch;
+    }
+
+    .publication-summary {
+      margin: 0.55rem 0 0.75rem;
+      color: var(--global-text-color);
     }
 
     li .publication-entry .abbr {
@@ -1372,26 +1375,30 @@ ul.task-list input[type="checkbox"] {
       }
 
       .title {
+        font-size: 1.15rem;
         font-weight: bolder;
       }
 
       .author {
+        color: var(--global-text-color-light);
+
+        .author-item,
+        .responsive-more-authors {
+          color: inherit;
+        }
+
         .author-item.author-hidden {
           display: none;
         }
 
         a {
+          color: inherit;
           border-bottom: 1px dashed var(--global-theme-color);
 
           &:hover {
             border-bottom-style: solid;
             text-decoration: none;
           }
-        }
-
-        > em {
-          border-bottom: 1px solid;
-          font-style: normal;
         }
 
         .more-authors {
