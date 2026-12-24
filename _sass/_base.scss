@@ -1180,9 +1180,10 @@ ul.task-list input[type="checkbox"] {
   }
 }
 
-// Shared rule-and-label divider for project categories and publication years.
+// Shared rule-and-label divider for projects, publications, and service.
 .projects h2.category,
-.publications h2.bibliography {
+.publications h2.bibliography,
+.service-group h2.service-divider {
   display: flex;
   align-items: center;
   gap: 0.75rem;
@@ -1194,7 +1195,7 @@ ul.task-list input[type="checkbox"] {
   &::before,
   &::after {
     content: "";
-    border-top: 1px solid var(--global-divider-color);
+    border-top: 1px solid color-mix(in srgb, var(--global-divider-color) 65%, var(--global-text-color));
   }
 
   &::before {
@@ -1381,6 +1382,11 @@ ul.task-list input[type="checkbox"] {
 
       .author {
         color: var(--global-text-color-light);
+
+        .author-self {
+          color: var(--global-text-color);
+          text-decoration: underline;
+        }
 
         .author-item,
         .responsive-more-authors {
